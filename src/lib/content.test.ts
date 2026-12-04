@@ -266,11 +266,11 @@ describe("starter posts", () => {
     assert.equal(parsed.draft, false);
     assert.equal(parsed.date, "2023-04-17");
     assert.ok(parsed.sources.length >= 1);
-    for (const phrase of ["792", "800", "534", "Pragyan Ojha", "Darrell Hair", "Ross Emerson"]) {
+    for (const phrase of ["792", "800", "77", "708", "67", "22", "Pragyan Ojha"]) {
       assert.ok(body.includes(phrase), `Galle essay is missing ${JSON.stringify(phrase)}`);
     }
+    assert.equal(body.includes("Darrell Hair"), false);
     assert.equal(body.includes("Vijay Sethupathi"), false);
-    assert.equal(body.includes("Editor's note"), false);
   });
 
   it("keeps the welcome essay free of cricket figures", () => {
