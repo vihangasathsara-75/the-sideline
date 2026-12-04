@@ -4,11 +4,12 @@ interface Props {
   alt: string;
   caption?: string;
   source?: string;
+  sourceHref?: string;
   width?: number;
   height?: number;
 }
 
-const { src, alt, caption, source, width, height } = Astro.props;
+const { src, alt, caption, source, sourceHref, width, height } = Astro.props;
 const url = typeof src === "string" ? src : src.src;
 
 if (!alt || alt.trim() === "") {
@@ -25,7 +26,12 @@ if (!url) {
     (caption || source) && (
       <figcaption>
         {caption && <span class="figure-caption">{caption}</span>}
-        {source && <span class="figure-source">Source: {source}</span>}
+        {source && (
+          <span class="figure-source">
+            Source:{" "}
+            {sourceHref ? <a href={sourceHref}>{source}</a> : source}
+          </span>
+        )}
       </figcaption>
     )
   }

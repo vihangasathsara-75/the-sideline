@@ -43,7 +43,7 @@ npm run preview   # serve dist/
 INCLUDE_DRAFTS=true npm run dev
 ```
 
-The six starter essays under `content/posts/` are drafts. They are the worked examples: Muttiah Muralitharan's career tables, the 624-run stand, Kumar Sangakkara's 2014, Lasith Malinga, Jacques Kallis, and Rangana Herath. Two essays are published. "Welcome to The Sideline" states no cricket statistic. "Murali's 800th: a climax straight out of the movies" is the Galle Test of July 2010, dated 17 April 2023, and its figures are sourced.
+The six starter essays under `content/posts/` are drafts. They are the worked examples: Muttiah Muralitharan's career tables, the 624-run stand, Kumar Sangakkara's 2014, Lasith Malinga, Jacques Kallis, and Rangana Herath. Two essays are published. "Welcome to The Sideline" states no cricket statistic. "Eight wickets at Galle" is the Galle Test of July 2010, dated 17 April 2023, and its figures are sourced.
 
 Figures in the drafts are copied from the source notes that came with the scripts. Nothing was rounded or updated past those notes. Where a table was missing, the essay has a visible "To check before publishing" note instead of a guess.
 
