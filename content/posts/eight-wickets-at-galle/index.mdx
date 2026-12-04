@@ -120,9 +120,12 @@ sources:
 
 import KeyNumbers from "@components/KeyNumbers.astro";
 import Figure from "@components/Figure.astro";
+import GettyEmbed from "@components/GettyEmbed.astro";
 import galle from "./galle-stadium.jpg?url";
-import bowling from "./murali-bowling.jpg?url";
-import portrait from "./murali-portrait.jpg?url";
+
+export const ballEmbed = `<div class="getty embed image" style="background-color:#fff;display:inline-block;font-family:Roboto,sans-serif;color:#a7a7a7;font-size:11px;width:100%;max-width:594px;"><div style="padding:0;margin:0;text-align:left;"><a href="https://www.gettyimages.com/detail/103030239" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a></div><div style="overflow:hidden;position:relative;height:0;padding:65.82491% 0 0 0;width:100%;"><iframe src="//embed.gettyimages.com/embed/103030239?et=eRCHqXWhSOxhjTUinRSCdQ&tld=com&sig=2TO1x6JD6q7rroJcTWxDNFtlM4-jRpa7wxHdiZWqnpU=&caption=false&ver=1" scrolling="no" frameborder="0" width="594" height="391" style="display:inline-block;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;"></iframe></div></div>`;
+
+export const carriedEmbed = `<div class="getty embed image" style="background-color:#fff;display:inline-block;font-family:Roboto,sans-serif;color:#a7a7a7;font-size:11px;width:100%;max-width:594px;"><div style="padding:0;margin:0;text-align:left;"><a href="https://www.gettyimages.com/detail/103032445" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a></div><div style="overflow:hidden;position:relative;height:0;padding:40.067337% 0 0 0;width:100%;"><iframe src="//embed.gettyimages.com/embed/103032445?et=qIPm7YO9QhZJYrVeBJin_g&tld=com&sig=1cmuJYLv_1aumfP1l5wE5pj9QXWk9nKbYUf93H033bA=&caption=false&ver=1" scrolling="no" frameborder="0" width="594" height="238" style="display:inline-block;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;"></iframe></div></div>`;
 
 In 2010, Muttiah Muralitharan made up his mind to leave Test cricket after the first Test of the series between India and Sri Lanka.
 
@@ -154,22 +157,17 @@ But in India's second innings the wickets did not come as quickly as they had in
 
 Somehow he found the 800th, and the last wicket of the Indian innings, in Pragyan Ojha.
 
+<GettyEmbed
+  embed={ballEmbed}
+  caption="He holds the ball as he walks back, after Ojha was caught at slip. Galle, 22 July 2010. Photograph by Lakruwan Wanniarachchi."
+/>
+
 <KeyNumbers
   items={[
     { value: "792", label: "Before Galle", detail: "Test wickets, 132 matches" },
     { value: "5", label: "First innings", detail: "5/63, India at Galle" },
     { value: "800", label: "The last wicket", detail: "Pragyan Ojha, 22 July 2010" },
   ]}
-/>
-
-<Figure
-  src={bowling}
-  alt="Muttiah Muralitharan, in a dark blue Sri Lanka kit, in his delivery stride, the ball in the air and a batsman in yellow at the far end."
-  caption="Muttiah Muralitharan bowling, 14 February 2006."
-  source="Rae Allen, CC BY 2.0, via Wikimedia Commons"
-  sourceHref="https://commons.wikimedia.org/wiki/File:Muttiah_Muralitharan.jpg"
-  width={1920}
-  height={1309}
 />
 
 Mahela Jayawardene caught Ojha at slip. It was the 77th time a Test scorecard read c Jayawardene b Muralitharan, the record for a bowler and a fielder. Wicketkeepers are listed apart: c Marsh b Lillee has 95.
@@ -180,14 +178,9 @@ Warne is next, on 708. The 67 five-wicket hauls, and the 22 matches with ten wic
 
 There is a longer story behind those 800 wickets, of no-balls, laboratories and doubt. That one deserves its own page.
 
-<Figure
-  src={portrait}
-  alt="A close portrait of Muttiah Muralitharan in a light blue shirt, head bowed, in hard sunlight."
-  caption="Muttiah Muralitharan at the Sydney Cricket Ground, October 2010."
-  source="NAPARAZZI, cropped, CC BY-SA 2.0, via Wikimedia Commons"
-  sourceHref="https://commons.wikimedia.org/wiki/File:MUTTIAH_MURALITHARAN_(5155182417).jpg"
-  width={1209}
-  height={1209}
+<GettyEmbed
+  embed={carriedEmbed}
+  caption="India's players applaud from the balcony as he is carried round the ground. Galle, 22 July 2010. Photograph by Lakruwan Wanniarachchi."
 />
 
 Murali's last wicket will be a memory I never lose.

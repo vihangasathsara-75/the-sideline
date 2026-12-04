@@ -97,7 +97,12 @@ const markup = builtFiles
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
 
-if (/<video\b|<iframe\b/i.test(markup)) failures.push("built pages contain a video or iframe");
+if (/<video\b/i.test(markup)) failures.push("built pages contain a video");
+for (const iframe of markup.match(/<iframe\b[^>]*>/gi) ?? []) {
+  if (!/src="\/\/embed\.gettyimages\.com\/embed\//.test(iframe)) {
+    failures.push("built pages contain an iframe that is not a Getty embed");
+  }
+}
 if (/coming soon/i.test(markup)) failures.push('built pages contain "coming soon"');
 if (/\breel\b/i.test(markup)) failures.push("built pages contain the word reel");
 

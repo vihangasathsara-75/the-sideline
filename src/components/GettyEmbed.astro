@@ -1,0 +1,18 @@
+---
+interface Props {
+  embed: string;
+  caption?: string;
+}
+
+const { embed, caption } = Astro.props;
+
+if (!embed.includes("embed.gettyimages.com/embed/")) {
+  throw new Error("GettyEmbed needs Getty's official embed markup, unchanged.");
+}
+---
+
+<figure class="getty-figure">
+  <div class="getty-embed" set:html={embed} />
+  {caption && <figcaption class="figure-caption">{caption}</figcaption>}
+</figure>
+<script is:inline src="//embed-cdn.gettyimages.com/widgets.js" charset="utf-8" async></script>
