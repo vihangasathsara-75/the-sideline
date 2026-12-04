@@ -1,0 +1,28 @@
+---
+import { site } from "../config";
+import { withBase } from "../lib/paths";
+
+const pathname = Astro.url.pathname;
+const home = withBase("/");
+const posts = withBase("/posts/");
+const about = withBase("/about/");
+
+function current(href: string): boolean {
+  if (href === home) return pathname === href;
+  return pathname === href || pathname.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={home}>
+      <span class="mark" aria-hidden="true"></span>
+      <span class="wordmark">{site.name}</span>
+      <span class="sr-only">, home</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href={posts} aria-current={current(posts) ? "page" : undefined}>Posts</a>
+      <a href={about} aria-current={current(about) ? "page" : undefined}>About</a>
+    </nav>
+  </div>
+</header>

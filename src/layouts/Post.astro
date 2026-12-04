@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Sources from "../components/Sources.astro";
+import TagList from "../components/TagList.astro";
+import { formatDate } from "../lib/format";
+import { withBase } from "../lib/paths";
+import { postBody } from "../lib/posts";
+import { readingTimeLabel, readingTimeMinutes } from "../lib/reading-time";
+import Base from "./Base.astro";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTimeLabel(readingTimeMinutes(postBody(post)));
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.summary}
+  type="article"
+  published={post.data.date}
+  tags={post.data.tags}
+>
+  <article class="article">
+    <p class="back"><a href={withBase("/posts/")}>All posts</a></p>
+    <TagList tags={post.data.tags} />
+    <h1>{post.data.title}</h1>
+    <p class="deck">{post.data.summary}</p>
+    <p class="byline">
+      <a href={withBase("/about/")}>{post.data.author}</a>
+      <span aria-hidden="true"> · </span>
+      <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+      <span aria-hidden="true"> · </span>
+      <span>{minutes}</span>
+      {post.data.draft && <span class="draft-flag">Draft preview</span>}
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+    <Sources sources={post.data.sources} />
+  </article>
+</Base>

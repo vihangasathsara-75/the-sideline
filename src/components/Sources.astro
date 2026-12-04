@@ -1,0 +1,31 @@
+---
+interface Source {
+  title: string;
+  url?: string;
+  note?: string;
+}
+
+interface Props {
+  sources: Source[];
+}
+
+const { sources } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Sources</h2>
+  <ol>
+    {
+      sources.map((source) => (
+        <li>
+          {source.url ? (
+            <a href={source.url}>{source.title}</a>
+          ) : (
+            <span class="source-title">{source.title}</span>
+          )}
+          {source.note && <span class="source-note">{source.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</section>

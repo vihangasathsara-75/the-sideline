@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import { getPublishedPosts, postsByTag } from "../../lib/posts";
+import { tagLabel } from "../../lib/tags";
+
+const grouped = postsByTag(await getPublishedPosts());
+---
+
+<Base title="Tags" description="Tags on The Sideline: stats, players, incidents, and Sri Lanka.">
+  <header class="page-intro">
+    <h1>Tags</h1>
+    <p class="lede">Sections of the notebook that have a published essay.</p>
+  </header>
+  <ul class="list tag-index">
+    {
+      [...grouped.entries()].map(([tag, posts]) => (
+        <li>
+          <a href={withBase(`/tags/${tag}/`)}>{tagLabel(tag)}</a>
+          <span class="tag-count">
+            {" "}
+            {posts.length} {posts.length === 1 ? "post" : "posts"}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

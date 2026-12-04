@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Seo from "../components/Seo.astro";
+import { site } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  published?: string;
+  tags?: string[];
+}
+
+const { title, description, type = "website", published, tags = [] } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <Seo title={title} description={description} type={type} published={published} tags={tags} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

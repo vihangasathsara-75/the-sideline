@@ -1,0 +1,75 @@
+---
+import { buildChartModel, type ChartDatum } from "../lib/chart";
+
+interface Props {
+  title: string;
+  source: string;
+  series?: string[];
+  accent?: string;
+  data?: ChartDatum[];
+  csv?: string;
+}
+
+const model = buildChartModel({ ...Astro.props });
+const grouped = model.series.filter((name) => name.length > 0).length > 1;
+---
+
+<figure class="chart">
+  <figcaption class="chart-title">{model.title}</figcaption>
+  {
+    grouped && (
+      <ul class="legend">
+        {model.series.map((name, index) => (
+          <li>
+            <span class={`swatch fill-${index}`} aria-hidden="true" />
+            {name}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    grouped ? (
+      <ul class="chart-groups">
+        {model.rows.map((row) => (
+          <li class:list={["chart-group", { "is-accent": row.accent }]}>
+            <p class="chart-label">
+              {row.accent && <span class="sr-only">Highlighted. </span>}
+              {row.label}
+            </p>
+            <ul>
+              {row.cells.map((cell, index) => (
+                <li class="chart-row">
+                  <span class="series-name">{cell.series}</span>
+                  <span class="chart-track" aria-hidden="true">
+                    <span class={`chart-fill fill-${index}`} style={`width: ${cell.width}%`} />
+                  </span>
+                  <span class="chart-value">{cell.display}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="chart-list">
+        {model.rows.map((row) => (
+          <li class:list={["chart-row", { "is-accent": row.accent }]}>
+            <span class="chart-label">
+              {row.accent && <span class="sr-only">Highlighted. </span>}
+              {row.label}
+            </span>
+            <span class="chart-track" aria-hidden="true">
+              <span
+                class:list={["chart-fill", "fill-0", { "is-accent": row.accent }]}
+                style={`width: ${row.cells[0].width}%`}
+              />
+            </span>
+            <span class="chart-value">{row.cells[0].display}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="chart-source">Source: {model.source}</p>
+</figure>

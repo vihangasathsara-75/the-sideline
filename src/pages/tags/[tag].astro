@@ -1,0 +1,31 @@
+---
+import PostCard from "../../components/PostCard.astro";
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import { getPublishedPosts, postsByTag } from "../../lib/posts";
+import { tagLabel } from "../../lib/tags";
+
+export async function getStaticPaths() {
+  const grouped = postsByTag(await getPublishedPosts());
+  return [...grouped.entries()].map(([tag, posts]) => ({
+    params: { tag },
+    props: { tag, posts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const label = tagLabel(tag);
+---
+
+<Base title={label} description={`Essays on The Sideline tagged ${label}.`}>
+  <header class="page-intro">
+    <p class="back"><a href={withBase("/tags/")}>All tags</a></p>
+    <h1>{label}</h1>
+    <p class="tag-count">
+      {posts.length} {posts.length === 1 ? "published essay" : "published essays"}
+    </p>
+  </header>
+  <section class="list" aria-label={`Posts tagged ${label}`}>
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import { site } from "../config";
+import { withBase } from "../lib/paths";
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="wordmark">{site.name}</span>
+    </p>
+    <p class="tagline">{site.tagline}</p>
+    <p class="footer-meta">
+      <span>© {year} {site.author}</span>
+      <a href={withBase("/rss.xml")}>RSS</a>
+      <a href={site.repoUrl}>Source</a>
+    </p>
+  </div>
+</footer>
