@@ -227,8 +227,9 @@ const required: Record<string, string[]> = {
 };
 
 describe("starter posts", () => {
-  it("has the welcome essay and the six drafts", () => {
+  it("has the welcome essay, the Galle essay, and the six drafts", () => {
     assert.deepEqual(folders(), [
+      "a-climax-straight-out-of-the-movies",
       "eight-hundred-and-the-other-record",
       "six-hundred-and-twenty-four",
       "the-left-armer-people-walked-past",
@@ -239,7 +240,7 @@ describe("starter posts", () => {
     ]);
   });
 
-  it("parses every post, hides the six drafts, and publishes only the welcome", () => {
+  it("parses every post, hides the six drafts, and publishes the welcome and the Galle essay", () => {
     const published: string[] = [];
     for (const folder of folders()) {
       const { data } = readPost(folder);
@@ -248,11 +249,26 @@ describe("starter posts", () => {
       assert.equal(basename(dirname(join(postsDir, folder, "index.mdx"))), folder);
       if (parsed.draft) {
         assert.notEqual(folder, "welcome-to-the-sideline");
+        assert.notEqual(folder, "a-climax-straight-out-of-the-movies");
       } else {
         published.push(folder);
       }
     }
-    assert.deepEqual(published, ["welcome-to-the-sideline"]);
+    assert.deepEqual(published, [
+      "a-climax-straight-out-of-the-movies",
+      "welcome-to-the-sideline",
+    ]);
+  });
+
+  it("keeps the Galle essay published on the day it was written, with the verified figures", () => {
+    const { data, body } = readPost("a-climax-straight-out-of-the-movies");
+    const parsed = postSchema.parse(data);
+    assert.equal(parsed.draft, false);
+    assert.equal(parsed.date, "2023-04-17");
+    assert.ok(parsed.sources.length >= 1);
+    for (const phrase of ["792", "800", "Pragyan Ojha", "Vijay Sethupathi", "Editor's note"]) {
+      assert.ok(body.includes(phrase), `Galle essay is missing ${JSON.stringify(phrase)}`);
+    }
   });
 
   it("keeps the welcome essay free of cricket figures", () => {
