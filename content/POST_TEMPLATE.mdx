@@ -1,0 +1,123 @@
+---
+title: "Post title, in sentence case"
+date: "2026-12-04"
+summary: "One or two sentences. This becomes the deck on the post, the card on the home page, and the meta description."
+tags:
+  - stats
+slug: your-slug
+author: Vihanga Sathsara
+draft: true
+featured: false
+sources:
+  - title: "Replace this with the source title"
+    url: "https://www.espncricinfo.com/"
+    note: "What the source supports, who wrote it, and the date you checked it. Delete this placeholder."
+---
+
+Copy this file to `content/posts/your-slug/index.mdx`. The folder name and `slug` must match. That slug is the URL: `/posts/your-slug/`.
+
+Leave `draft: true` until the piece is ready. Drafts are left out of the build, the RSS feed, and the sitemap. To preview them locally:
+
+```bash
+INCLUDE_DRAFTS=true npm run dev
+```
+
+Do not set `INCLUDE_DRAFTS` on Netlify, Cloudflare Pages, or GitHub Pages.
+
+## Front matter
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | yes | Sentence case. The page title adds "· The Sideline". |
+| `date` | yes | Publication date, `YYYY-MM-DD`, quoted so it stays a string. |
+| `summary` | yes | The deck and the meta description. No second paragraph of the same sentence in the opening. |
+| `tags` | yes | Lowercase kebab-case. The working set is `stats`, `players`, `incidents`, `sri-lanka`. |
+| `slug` | yes | Lowercase kebab-case. Must match the folder name. |
+| `author` | no | Defaults to Vihanga Sathsara. |
+| `draft` | no | Defaults to `false`. A published post with an empty `sources` list fails the build. |
+| `featured` | no | If several posts are featured, the latest date is the lead on the home page. |
+| `sources` | published | At least one entry. `title` is required. `url` and `note` are optional. The layout prints this list. Do not maintain a second list in the body. |
+
+A source that disagrees with the figure you are using still belongs here, marked as not used, so a later edit does not quietly revive it.
+
+## Figures
+
+Never type a number that is not in the notes. If a comparison, a date, or a "still the record" line is missing, leave a `<Todo>` rather than filling it. Key-number values are strings, so a figure such as 57.40 does not become 57.4. The sample values in the fences below are syntax, not statistics. Replace every one of them from the notes. The six draft essays are the real examples.
+
+```mdx
+import KeyNumbers from "@components/KeyNumbers.astro";
+import BarChart from "@components/BarChart.astro";
+import Caveat from "@components/Caveat.astro";
+import Warning from "@components/Warning.astro";
+import Todo from "@components/Todo.astro";
+import Figure from "@components/Figure.astro";
+
+<KeyNumbers
+  items={[
+    { value: "57.40", label: "Test average", detail: "Where this figure is from" },
+  ]}
+/>
+
+<BarChart
+  title="Chart title"
+  source="Publication, date, and what the rows are. Required."
+  accent="The subject, matched exactly to a label"
+  data={[
+    { label: "Subject", value: 1 },
+    { label: "Comparison", value: 1 },
+  ]}
+/>
+```
+
+For two series, pass `series={["First", "Second"]}` and `values: [1, 2]` on each row. The second series is drawn in teal. Accent marks the subject. It is not applied to whichever bar is longest.
+
+A CSV in the post folder is the other way in. The first column must be `label`. Put the file next to `index.mdx` and import it raw:
+
+```mdx
+import rows from "./opponents.csv?raw";
+
+<BarChart
+  title="Chart title"
+  source="The same citation as the prose."
+  csv={rows}
+/>
+```
+
+The component does not sort the rows. Write them in the order the source gives.
+
+## A static image
+
+For a chart you have already drawn, put the SVG or PNG in the post folder. The alt text has to carry every number, because the image is not the citation.
+
+```mdx
+import chart from "./chart.svg?url";
+
+<Figure
+  src={chart}
+  alt="Describe both series and both numbers."
+  caption="Short caption."
+  source="Publication and date."
+  width={720}
+  height={220}
+/>
+```
+
+## Caveats
+
+Use `<Caveat>` when the figure is real but dated, partial, or easy to over-read. Use `<Warning>` when a nearby claim must not be made. Use `<Todo>` for a check that is still open. All three are visible on the page. A draft can ship with a todo. A published post should not.
+
+```mdx
+<Caveat>
+  <p>The comparison is as of the article date. A later table was not fetched.</p>
+</Caveat>
+
+<Warning>
+  <p>Do not call this the record in a later year until that table is in the notes.</p>
+</Warning>
+
+<Todo>
+  <p>The live list was not in the source file. Do not add "still" until it is.</p>
+</Todo>
+```
+
+The six starter essays in `content/posts/` are the worked examples. They are drafts. Read one before you invent a new shape.

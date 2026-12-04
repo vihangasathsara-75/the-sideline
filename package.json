@@ -1,0 +1,31 @@
+{
+  "name": "the-sideline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Sideline — a static cricket blog. the game. the numbers. the stories.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "astro sync",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "check": "astro check",
+    "build": "npm test && astro check && astro build && node scripts/verify-dist.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "astro": "^7.4.14",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

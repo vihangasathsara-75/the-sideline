@@ -1,0 +1,301 @@
+---
+title: "Eight hundred, and then the other record"
+date: "2026-12-04"
+summary: "Muttiah Muralitharan's 800 Test wickets and 534 ODI wickets, set beside Warne, Anderson and Kumble, with the caveats the tables need."
+tags:
+  - stats
+  - players
+  - sri-lanka
+slug: eight-hundred-and-the-other-record
+author: Vihanga Sathsara
+draft: true
+featured: false
+sources:
+  - title: "ESPNcricinfo Statsguru, most Test wickets"
+    url: "https://stats.espncricinfo.com/ci/engine/stats/index.html?class=1;filter=advanced;orderby=wickets;size=10;template=results;type=bowling"
+    note: >
+      Fetched 4 December 2026. The table included Test number 2649, played from
+      27 November to 1 December 2026. Muralitharan 800 wickets in 133 Tests,
+      average 22.72, strike rate 55, 67 five-fors, 22 ten-wicket matches, best
+      innings 9/51, best match 16/220. Shane Warne 708 in 145, average 25.41,
+      strike rate 57.4, 37 five-fors and 10 ten-wicket matches. James Anderson
+      704 in 188, 2003 to 2024, average 26.45, strike rate 56.8, 32 and 3.
+      Anil Kumble 619 in 132, average 29.65, strike rate 65.9, 35 and 8. On
+      that list they were first, second, third and fourth.
+  - title: "ESPNcricinfo Statsguru, Muralitharan Test bowling career summary"
+    url: "https://stats.espncricinfo.com/ci/engine/player/49636.html?class=1;template=results;type=bowling"
+    note: >
+      Fetched 4 December 2026. Career row, home and away rows, and the nine
+      opponent rows. Strike rate 55.0 on the player page. Home: 73 Tests, 493
+      wickets, average 19.56, strike rate 50.8, 45 five-fors, 15 ten-wicket
+      matches, 6.75 wickets per Test (493 divided by 73 = 6.753). Away: 60
+      Tests, 307 wickets, average 27.79, strike rate 61.8, 22 five-fors, 7
+      ten-wicket matches, 5.12 wickets per Test (307 divided by 60 = 5.117).
+      The career summary is also the source for 54 won, 42 lost, 37 drawn.
+  - title: "S Rajesh, Far ahead of the pack, ESPNcricinfo, 22 July 2010"
+    url: "https://www.espncricinfo.com/story/stats-murali-far-ahead-of-the-pack-468426"
+    note: >
+      Finished-career table for Muralitharan, Warne and Kumble, including 6.02,
+      4.88 and 4.69 wickets per Test. Kumble played one Test fewer and finished
+      181 wickets behind. Also the last-ball 800th wicket on 22 July 2010.
+  - title: "ESPNcricinfo Statsguru, Muralitharan match-by-match Test bowling"
+    url: "https://stats.espncricinfo.com/ci/engine/player/49636.html?class=1;template=results;type=bowling;view=match"
+    note: >
+      Fetched 4 December 2026 and summed in order of start date. A did-not-bowl
+      match counts as 0 wickets that Test. After 100 Tests: 593. After 132: 792.
+      After 133: 800. The list ends on 800.
+  - title: "ESPNcricinfo Statsguru, Shane Warne match-by-match Test bowling"
+    url: "https://stats.espncricinfo.com/ci/engine/player/8166.html?class=1;template=results;type=bowling;view=match"
+    note: >
+      Same fetch and method. After 100 Tests: 444. After 132: 645. After 133:
+      651. Career total 708.
+  - title: "ESPNcricinfo Statsguru, James Anderson match-by-match Test bowling"
+    url: "https://stats.espncricinfo.com/ci/engine/player/8608.html?class=1;template=results;type=bowling;view=match"
+    note: >
+      Same fetch and method. After 100 Tests: 384. After 132: 518. After 133:
+      522. Career total 704.
+  - title: "ESPNcricinfo Statsguru, Anil Kumble match-by-match Test bowling"
+    url: "https://stats.espncricinfo.com/ci/engine/player/30176.html?class=1;template=results;type=bowling;view=match"
+    note: >
+      Same fetch and method. After 100 Tests: 485. Career finished at 619 in
+      132 Tests, so there is no 133rd Test. 800 minus 619 is 181. 133 minus 132
+      is 1.
+  - title: "ESPNcricinfo Statsguru, most ODI wickets"
+    url: "https://stats.espncricinfo.com/ci/engine/stats/index.html?class=2;filter=advanced;orderby=wickets;size=10;template=results;type=bowling"
+    note: >
+      Fetched 4 December 2026. Muralitharan 534 wickets in 350 matches, average
+      23.08, strike rate 35.2. Wasim Akram is next on 502.
+  - title: "ICC Hall of Fame, Muttiah Muralitharan"
+    url: "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-muttiah-muralitharan"
+    note: >
+      States that he holds the records for most wickets in both Tests and ODIs,
+      and that the 800th wicket came with the last ball of his last Test.
+  - title: "Not used: Anantha Narayanan, Muralitharan in Tests, a great career in perspective, ESPNcricinfo, 25 February 2013"
+    url: "https://www.espncricinfo.com/story/muralitharan-in-tests-a-great-career-in-perspective-617989"
+    note: >
+      Prints 800 of 2,065 (38.7 percent), a higher denominator than the
+      Statsguru bowling-wicket share used here, and a win-loss split that
+      disagrees with the official career summary. Not used.
+---
+
+import opponents from "./opponents.csv?raw";
+import BarChart from "@components/BarChart.astro";
+import Caveat from "@components/Caveat.astro";
+import KeyNumbers from "@components/KeyNumbers.astro";
+import Todo from "@components/Todo.astro";
+import Warning from "@components/Warning.astro";
+
+Eight hundred Test wickets. Shane Warne finished on 708. James Anderson finished on 704.
+
+On the ESPNcricinfo Statsguru list fetched on 4 December 2026, those three were first, second and third. Anil Kumble was fourth, on 619 in 132 Tests. The table included Test number 2649, played from 27 November to 1 December 2026, so the order is the order of that fetch, not a permanent plaque.
+
+<KeyNumbers
+  items={[
+    { value: "800", label: "Test wickets", detail: "133 Tests" },
+    { value: "6.02", label: "Wickets per Test", detail: "800 divided by 133 = 6.015" },
+    { value: "22.72", label: "Test average", detail: "strike rate 55.0 on the player page" },
+    { value: "534", label: "ODI wickets", detail: "350 matches, as of the same fetch" },
+  ]}
+/>
+
+<Caveat>
+"Still first" belongs to the list fetched on 4 December 2026. This essay does not extend it past that table.
+</Caveat>
+
+## The same number of Tests
+
+Muttiah Muralitharan got to 800 in 133 Tests. That is 6.02 wickets a Test, the rate printed from 800 divided by 133, which comes to 6.015. More than six every time he walked out in whites.
+
+After the same 133 Tests, Warne had 651 and Anderson had 522. Kumble had already finished: one Test fewer, 132, and 181 wickets behind. 133 minus 132 is 1. 800 minus 619 is 181. S Rajesh wrote the same gap in "Far ahead of the pack" on 22 July 2010.
+
+<BarChart
+  title="Test wickets"
+  source="ESPNcricinfo Statsguru, most Test wickets, fetched 4 December 2026. Order is the order of that list."
+  accent="Muttiah Muralitharan"
+  data={[
+    { label: "Muttiah Muralitharan", value: 800 },
+    { label: "Shane Warne", value: 708 },
+    { label: "James Anderson", value: 704 },
+    { label: "Anil Kumble", value: 619 },
+  ]}
+/>
+
+<div class="table-scroll">
+<table class="nums">
+<caption>Career rows from the same list</caption>
+<thead>
+<tr>
+<th scope="col">Bowler</th>
+<th scope="col">Tests</th>
+<th scope="col">Wickets</th>
+<th scope="col">Average</th>
+<th scope="col">Strike rate</th>
+<th scope="col">Per Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Muttiah Muralitharan</th>
+<td>133</td>
+<td>800</td>
+<td>22.72</td>
+<td>55.0</td>
+<td>6.02</td>
+</tr>
+<tr>
+<th scope="row">Shane Warne</th>
+<td>145</td>
+<td>708</td>
+<td>25.41</td>
+<td>57.4</td>
+<td>4.88</td>
+</tr>
+<tr>
+<th scope="row">James Anderson</th>
+<td>188</td>
+<td>704</td>
+<td>26.45</td>
+<td>56.8</td>
+<td>3.74</td>
+</tr>
+<tr>
+<th scope="row">Anil Kumble</th>
+<td>132</td>
+<td>619</td>
+<td>29.65</td>
+<td>65.9</td>
+<td>4.69</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+The all-time list prints Muralitharan's strike rate as 55. The player page prints 55.0. Anderson's 704 came between 2003 and 2024. The per-Test rates are the ones in "Far ahead of the pack" for Muralitharan (6.02), Warne (4.88) and Kumble (4.69), and the same working for Anderson: 704 divided by 188 is 3.745, printed as 3.74. His best innings was 9/51 and his best match 16/220. Those two figures are his, not a column in the comparison.
+
+## Checkpoints, not a curve
+
+The match-by-match lists, summed in order of start date, give three checkpoints. A match in which he did not bowl counts as none for that Test.
+
+<div class="table-scroll">
+<table class="nums">
+<caption>Cumulative Test wickets after a given number of Tests</caption>
+<thead>
+<tr>
+<th scope="col">After</th>
+<th scope="col">Muralitharan</th>
+<th scope="col">Warne</th>
+<th scope="col">Anderson</th>
+<th scope="col">Kumble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">100 Tests</th>
+<td>593</td>
+<td>444</td>
+<td>384</td>
+<td>485</td>
+</tr>
+<tr>
+<th scope="row">132 Tests</th>
+<td>792</td>
+<td>645</td>
+<td>518</td>
+<td>619</td>
+</tr>
+<tr>
+<th scope="row">133 Tests</th>
+<td>800</td>
+<td>651</td>
+<td>522</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+Kumble's career ended at 132 Tests, so the last cell is empty on purpose. The four lists finish on 800, 708, 704 and 619, which matches the all-time table.
+
+<Todo>
+A continuous wicket-by-match line needs the saved file <code>data/murali_test_wicket_race.json</code> from the research notes. That file is not in this repository, so this essay charts only the three checkpoints the notes print. Do not draw the missing matches.
+</Todo>
+
+## Five-wicket hauls
+
+Sixty-seven five-wicket hauls, and twenty-two ten-wicket matches. Warne had 37 and 10. Kumble had 35 and 8. Anderson had 32 and 3.
+
+<BarChart
+  title="Five-wicket hauls and ten-wicket matches"
+  source="ESPNcricinfo Statsguru, most Test wickets, fetched 4 December 2026. The first number is five-wicket hauls. The second is ten-wicket matches."
+  series={["Five-wicket hauls", "Ten-wicket matches"]}
+  accent="Muttiah Muralitharan"
+  data={[
+    { label: "Muttiah Muralitharan", values: [67, 22] },
+    { label: "Shane Warne", values: [37, 10] },
+    { label: "Anil Kumble", values: [35, 8] },
+    { label: "James Anderson", values: [32, 3] },
+  ]}
+/>
+
+## Home and away
+
+At home, 493 wickets in 73 Tests, at 19.56, a strike rate of 50.8. That is 6.75 wickets a Test: 493 divided by 73 is 6.753. Forty-five of the five-fors and 15 of the ten-wicket matches were at home.
+
+Away, 307 wickets in 60 Tests, at 27.79, a strike rate of 61.8. That is 5.12 a Test: 307 divided by 60 is 5.117. Still more than five a match. Twenty-two five-fors and 7 ten-wicket matches came away.
+
+<BarChart
+  title="Test wickets at home and away"
+  source="ESPNcricinfo Statsguru career summary, home and away rows, fetched 4 December 2026. The bars are wickets, not averages."
+  accent="Home, 73 Tests"
+  data={[
+    { label: "Home, 73 Tests", value: 493 },
+    { label: "Away, 60 Tests", value: 307 },
+  ]}
+/>
+
+Home and away add back to 133 Tests, and the five-fors add back to 67 (45 plus 22). The ten-wicket matches add back to 22 (15 plus 7). The notes do not give a separate venue row for the World XI Test.
+
+The official career summary, the one this page uses against a later disagreement, is 54 won, 42 lost, 37 drawn.
+
+## Every Test side
+
+At least fifty wickets against every Test side he faced. The nine rows, as fetched, are England 112 in 16, India 105 in 22, South Africa 104 in 15, Bangladesh 89 in 11, Zimbabwe 87 in 14, New Zealand 82 in 14, West Indies 82 in 12, Pakistan 80 in 16, and Australia 59 in 13. They sum to 800.
+
+<BarChart
+  title="Test wickets by opponent"
+  source="ESPNcricinfo Statsguru career summary, opponent rows, fetched 4 December 2026. Tests played are in the paragraph above, not on this scale. The rows are not sorted by this page."
+  csv={opponents}
+/>
+
+## A share of the wickets
+
+In the 132 Tests he played for Sri Lanka, Sri Lanka's bowlers took 1,968 wickets. He took 795 of them. 795 divided by 1,968 is 0.40396, shown as 40.4 percent. That count is bowling wickets only. It leaves out run-outs.
+
+The other 5 of his 800 came in the 2005 ICC World XI Test, a match in which that team took 18 bowling wickets. Including it, 800 of 1,986 is 40.3 percent.
+
+<KeyNumbers
+  items={[
+    { value: "40.4%", label: "Of Sri Lanka's bowling wickets", detail: "795 of 1,968, in 132 Tests" },
+    { value: "40.3%", label: "Including the World XI Test", detail: "800 of 1,986" },
+  ]}
+/>
+
+<Warning>
+Anantha Narayanan's 2013 piece printed 800 of 2,065, which is 38.7 percent, and a win-loss split that does not match the Statsguru career summary. Neither figure is used here. Live career totals for Ravichandran Ashwin or Nathan Lyon are not used either. Lyon was still playing into 2026. A "most wickets at a single ground" line is not used unless it is re-checked on a venue table. No such table is in these notes.
+</Warning>
+
+<Todo>
+The nine opponent rows sum to 800 wickets. The Tests in those rows add to 133, which is the whole career, World XI Test included. The notes do not say which row contains that match. Do not subtract the 5 World XI wickets from a country to "correct" the table.
+</Todo>
+
+## The other record
+
+In one-day internationals, 534 wickets in 350 matches, average 23.08, strike rate 35.2. On the Statsguru list fetched the same day, 4 December 2026, that was the most, with Wasim Akram next on 502. The ICC Hall of Fame page also states that he holds the wicket records in both Tests and ODIs.
+
+Two records. One man. Both lines are tied to those two pages, and to that date for the live lists.
+
+## The last ball
+
+He took the 800th with the last ball he bowled in Test cricket, on 22 July 2010. The Hall of Fame page says so, and so does "Far ahead of the pack", published that day.
+
+Some careers fade. This one stopped on a number the lists of 4 December 2026 had not moved.

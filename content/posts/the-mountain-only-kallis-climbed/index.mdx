@@ -1,0 +1,86 @@
+---
+title: "The mountain only Kallis climbed"
+date: "2026-11-25"
+summary: "Jacques Kallis's 13,289 Test runs and 292 Test wickets, and the 10,000-run, 200-wicket double the ICC described in both formats."
+tags:
+  - stats
+  - players
+slug: the-mountain-only-kallis-climbed
+author: Vihanga Sathsara
+draft: true
+featured: false
+sources:
+  - title: "S Rajesh, A spotless Test record, ESPNcricinfo, 31 December 2013"
+    url: "https://www.espncricinfo.com/story/jacques-kallis-stats-analysis-a-spotless-test-record-705871"
+    note: >
+      Career-summary tables, preferred where they disagree with the ICC's 2020
+      feature. 166 Tests, 13,289 runs, average 55.37, 45 hundreds and 58
+      fifties. Bowling: 292 wickets, average 32.65, strike rate 69.2, five
+      five-wicket hauls. The 2013 row includes the century in his final Test
+      innings. The ICC feature's 13,206 Test runs is not used.
+  - title: "ICC, Jacques Kallis, a record-breaking all-rounder like no other, 23 August 2020"
+    url: "https://www.icc-cricket.com/news/jacques-kallis-a-record-breaking-all-rounder-like-no-other"
+    note: >
+      The only player with 10,000 runs and 200 wickets in both Tests and ODIs.
+      His career was already finished, so his side of the double cannot change.
+      No later official list was found of another player reaching 10,000 Test
+      runs and 200 Test wickets, let alone the same double in ODIs. Test
+      player-of-the-match awards in the graphic quoted there: Kallis 23,
+      Muralitharan 19, Wasim Akram 17, Shane Warne 17. Dated as the most in the
+      format when the ICC looked back, because a 2026 table was not re-fetched.
+      Supporting, and not the hook: 11,550 ODI runs and 17 hundreds. The exact
+      ODI wicket count is not in the notes. Do not use the feature's line about
+      being the only player with 12,000 international runs and 500 wickets
+      without a 2026 check, and do not use "third-most Test catches".
+---
+
+import BarChart from "@components/BarChart.astro";
+import Caveat from "@components/Caveat.astro";
+import KeyNumbers from "@components/KeyNumbers.astro";
+import Todo from "@components/Todo.astro";
+import Warning from "@components/Warning.astro";
+
+Thirteen thousand, two hundred and eighty-nine Test runs. Average 55.37. And 292 Test wickets, at 32.65, a strike rate of 69.2, with five five-wicket hauls.
+
+The batting and bowling lines are from S Rajesh, "A spotless Test record", 31 December 2013. The 2013 row includes the century in his final Test innings. Forty-five Test hundreds, 58 fifties, 166 Tests.
+
+<KeyNumbers
+  items={[
+    { value: "13,289", label: "Test runs", detail: "average 55.37" },
+    { value: "292", label: "Test wickets", detail: "average 32.65, strike rate 69.2" },
+    { value: "45", label: "Test hundreds", detail: "58 fifties, 166 Tests" },
+    { value: "23", label: "Test player of the match", detail: "ICC look-back, 2020" },
+  ]}
+/>
+
+Runs and wickets do not share a scale, so they are not drawn as two bars on one axis. The pair above is the career. What the ICC added, on 23 August 2020, is the double around it: Jacques Kallis is the only player that feature describes as scoring 10,000 runs and taking 200 wickets in Tests, and then doing the same double in one-day internationals.
+
+His career was already finished, so his side of the double cannot change. The same feature gives 11,550 ODI runs and 17 hundreds. That is enough to see the 10,000-run half of the ODI double. The exact ODI wicket count is not in the notes. The 200 is the threshold the ICC stated, not a total this page can print.
+
+<Caveat>
+No later official list was found of another player reaching 10,000 Test runs and 200 Test wickets, let alone the same double in ODIs. "No one has climbed it since" is only as strong as that sentence. It is not a 2026 search of every all-rounder's career table.
+</Caveat>
+
+<Warning>
+Do not print 13,206 Test runs. The ICC's 2020 feature did. It disagrees with the ESPNcricinfo career table, and this page uses the ESPNcricinfo figure, 13,289. Do not use "the only player with 12,000 international runs and 500 wickets" without a 2026 check. Another all-rounder may have reached that combined mark since. Do not use "third-most Test catches". Later catch tallies have moved.
+</Warning>
+
+Twenty-three Test player-of-the-match awards. The ICC feature, and a graphic it quotes, had Kallis on 23, Muttiah Muralitharan on 19, Wasim Akram on 17 and Shane Warne on 17. The fair sentence is the one the research notes use: the most in the format when the ICC later looked back.
+
+<BarChart
+  title="Test player-of-the-match awards in the ICC's 2020 look-back"
+  source="ICC feature, 23 August 2020, and the graphic quoted there. Kallis 23, Muralitharan 19, Akram 17, Warne 17. A 2026 table was not re-fetched. Akram and Warne are level on 17, so the bars are level."
+  accent="Jacques Kallis"
+  data={[
+    { label: "Jacques Kallis", value: 23 },
+    { label: "Muttiah Muralitharan", value: 19 },
+    { label: "Wasim Akram", value: 17 },
+    { label: "Shane Warne", value: 17 },
+  ]}
+/>
+
+<Todo>
+The exact ODI wicket count is not in the source notes, only that the double clears 200. Do not print an ODI wicket total until it comes from a career table. A 2026 player-of-the-match table was not re-fetched. Keep the 23 awards dated to the ICC's 2020 look-back.
+</Todo>
+
+He is remembered as safe. As the man who would not get out. The numbers on the 2013 career table say something rarer: a great batter who also did a bowler's job. The span in years is not in these notes, so it is not guessed.

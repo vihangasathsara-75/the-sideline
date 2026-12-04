@@ -1,0 +1,44 @@
+---
+interface KeyItem {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+interface Props {
+  items: KeyItem[];
+}
+
+const { items } = Astro.props;
+
+if (!items || items.length === 0) {
+  throw new Error("KeyNumbers needs at least one figure.");
+}
+
+for (const item of items) {
+  if (typeof item.value !== "string" || item.value.trim() === "") {
+    throw new Error(
+      `KeyNumbers values must be strings, so a figure such as 57.40 is not rounded. Check the label "${item.label}".`,
+    );
+  }
+  if (typeof item.label !== "string" || item.label.trim() === "") {
+    throw new Error("KeyNumbers needs a label for every figure.");
+  }
+}
+---
+
+<section class="keys" aria-label="Key numbers">
+  <dl>
+    {
+      items.map((item) => (
+        <div class="key">
+          <dt>{item.label}</dt>
+          <dd>
+            <span class="key-value">{item.value}</span>
+            {item.detail && <span class="key-detail">{item.detail}</span>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

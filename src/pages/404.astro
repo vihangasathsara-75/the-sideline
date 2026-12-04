@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+---
+
+<Base title="Page not found" description="This address is not a published page on The Sideline.">
+  <article class="article">
+    <h1>Page not found</h1>
+    <div class="prose">
+      <p>This address does not match a published page.</p>
+      <p>
+        <a href={withBase("/")}>Home</a>
+        <span aria-hidden="true"> · </span>
+        <a href={withBase("/posts/")}>Posts</a>
+      </p>
+    </div>
+  </article>
+</Base>

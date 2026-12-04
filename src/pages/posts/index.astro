@@ -1,0 +1,45 @@
+---
+import PostCard from "../../components/PostCard.astro";
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import { getPublishedPosts, postsByTag } from "../../lib/posts";
+import { themes } from "../../lib/tags";
+
+const posts = await getPublishedPosts();
+const counts = postsByTag(posts);
+---
+
+<Base
+  title="Posts"
+  description="Essays from The Sideline on cricket stats, players, and incidents. Every published figure has a source."
+>
+  <header class="page-intro">
+    <h1>Posts</h1>
+    <p class="lede">
+      Published essays on stats, players, incidents, and Sri Lanka. Each one ends with the pages the figures came from.
+    </p>
+    {
+      themes.some((theme) => (counts.get(theme.slug)?.length ?? 0) > 0) && (
+        <ul class="tags" aria-label="Sections">
+          {themes.flatMap((theme) => {
+            const count = counts.get(theme.slug)?.length ?? 0;
+            if (count === 0) return [];
+            return [
+              <li>
+                <a href={withBase(`/tags/${theme.slug}/`)}>
+                  {theme.label}
+                  <span class="sr-only">
+                    , {count} {count === 1 ? "post" : "posts"}
+                  </span>
+                </a>
+              </li>,
+            ];
+          })}
+        </ul>
+      )
+    }
+  </header>
+  <section class="list" aria-label="Published posts">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+</Base>
