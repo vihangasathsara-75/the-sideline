@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { categoryLabel } from "../lib/categories";
+import { formatDate } from "../lib/format";
+import { withBase } from "../lib/paths";
+import { postBody } from "../lib/posts";
+import { readingTimeLabel, readingTimeMinutes } from "../lib/reading-time";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  heading?: "h1" | "h2" | "h3";
+  variant?: "feature" | "story";
+}
+
+const { post, heading = "h2", variant = "story" } = Astro.props;
+const Title = heading;
+const href = withBase(`/posts/${post.id}/`);
+const minutes = readingTimeLabel(readingTimeMinutes(postBody(post)));
+const image = post.data.image;
+const kickers: string[] = [];
+if (variant === "feature") kickers.push(post.data.featured ? "Featured" : "Latest");
+if (post.data.category) kickers.push(categoryLabel(post.data.category));
+---
+
+<a class:list={["story", { feature: variant === "feature", "has-image": Boolean(image) }]} href={href}>
+  <span class="story-copy">
+    {kickers.length > 0 && <span class="kicker">{kickers.join(" · ")}</span>}
+    <Title class="story-title">{post.data.title}</Title>
+    <p class="story-summary">{post.data.summary}</p>
+    <p class="meta">
+      <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+      <span aria-hidden="true"> · </span>
+      <span>{minutes}</span>
+      {
+        variant === "feature" && (
+          <>
+            <span aria-hidden="true"> · </span>
+            <span>{post.data.author}</span>
+          </>
+        )
+      }
+    </p>
+    {variant === "feature" && <p class="read">Read the essay</p>}
+  </span>
+  {
+    image && (
+      <span class="story-media">
+        <Image
+          src={image}
+          alt=""
+          widths={variant === "feature" ? [480, 800, 1200] : [400, 800]}
+          sizes={
+            variant === "feature"
+              ? "(min-width: 880px) 32vw, calc(100vw - 2rem)"
+              : "(min-width: 880px) 18rem, calc(100vw - 2rem)"
+          }
+          layout="constrained"
+          fit="contain"
+          loading={variant === "feature" ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </span>
+    )
+  }
+</a>

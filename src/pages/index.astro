@@ -1,99 +1,69 @@
 ---
+import StoryLink from "../components/StoryLink.astro";
 import Base from "../layouts/Base.astro";
-import TagList from "../components/TagList.astro";
+import { categories } from "../lib/categories";
 import { site } from "../config";
-import { formatDate } from "../lib/format";
 import { withBase } from "../lib/paths";
-import { featuredPost, getPublishedPosts, postBody, postsByTag } from "../lib/posts";
-import { readingTimeLabel, readingTimeMinutes } from "../lib/reading-time";
-import PostCard from "../components/PostCard.astro";
+import { featuredPost, getPublishedPosts, groupPosts } from "../lib/posts";
 
 const posts = await getPublishedPosts();
 const lead = featuredPost(posts);
-const rest = lead ? posts.filter((post) => post.id !== lead.id) : [];
-const counts = postsByTag(posts);
-const leadHref = lead ? withBase(`/posts/${lead.id}/`) : "";
-const leadMinutes = lead ? readingTimeLabel(readingTimeMinutes(postBody(lead))) : "";
-
-const themeLinks = [
-  { slug: "stats", label: "stats" },
-  { slug: "players", label: "players" },
-  { slug: "incidents", label: "incidents" },
-  { slug: "sri-lanka", label: "Sri Lanka" },
-] as const;
+const rest = lead ? posts.filter((post) => post.id !== lead.id) : posts;
+const activeCategories = categories.filter(
+  (category) => (groupPosts(posts, (post) => post.data.category).get(category.slug)?.length ?? 0) > 0,
+);
 ---
 
 <Base title={site.name} description={site.description}>
-  <header class="masthead">
-    <p class="kicker">A cricket blog</p>
-    <h1>{site.name}</h1>
-    <p class="lede">{site.tagline}</p>
-    <p class="themes">
-      Written by {site.author}. The notebook is organised around
-      {
-        themeLinks.map((theme, index) => {
-          const count = counts.get(theme.slug)?.length ?? 0;
-          const node =
-            count > 0 ? (
-              <a href={withBase(`/tags/${theme.slug}/`)}>{theme.label}</a>
-            ) : (
-              <span>{theme.label}</span>
-            );
-          const separator = index === themeLinks.length - 1 ? "" : index === themeLinks.length - 2 ? ", and " : ", ";
-          return (
-            <>
-              {node}
-              {separator}
-            </>
-          );
-        })
-      }. The tone stays the same whoever the essay is about.
-    </p>
-  </header>
+  <div class="home">
+    {
+      lead && (
+        <article class="feature-story">
+          <StoryLink post={lead} heading="h1" variant="feature" />
+        </article>
+      )
+    }
 
-  {
-    lead && (
-      <article class="featured">
-        <p class="kicker">Latest</p>
-        <h2 class="featured-title">
-          <a href={leadHref}>{lead.data.title}</a>
-        </h2>
-        <p class="deck">{lead.data.summary}</p>
-        <p class="meta">
-          <time datetime={lead.data.date}>{formatDate(lead.data.date)}</time>
-          <span aria-hidden="true"> · </span>
-          <span>{leadMinutes}</span>
-          <span aria-hidden="true"> · </span>
-          <a href={withBase("/about/")}>{lead.data.author}</a>
-        </p>
-        <TagList tags={lead.data.tags} />
-        <p>
-          <a href={leadHref}>Read the essay</a>
-        </p>
-      </article>
-    )
-  }
+    {
+      rest.length > 0 && (
+        <section class="home-section" aria-labelledby="latest-heading">
+          <h2 id="latest-heading" class="section-label">
+            Latest
+          </h2>
+          <div class="story-list">
+            {rest.map((post) => (
+              <StoryLink post={post} heading="h3" />
+            ))}
+          </div>
+        </section>
+      )
+    }
 
-  {
-    rest.length > 0 && (
-      <section class="list" aria-labelledby="recent-heading">
-        <h2 id="recent-heading" class="section-label">
-          Recent
-        </h2>
-        {rest.map((post) => (
-          <PostCard post={post} heading="h3" />
-        ))}
-      </section>
-    )
-  }
+    {
+      activeCategories.length > 0 && (
+        <nav class="home-section" aria-labelledby="categories-heading">
+          <h2 id="categories-heading" class="section-label">
+            Categories
+          </h2>
+          <ul class="category-list">
+            {activeCategories.map((category) => (
+              <li>
+                <a href={withBase(`/categories/${category.slug}/`)}>{category.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
-  <section class="notebook list">
-    <h2 class="section-label">From the notebook</h2>
-    <p>
-      A figure goes on the page with its source, or it does not go on the page. If a record needs a caveat, the caveat stays beside it.
-    </p>
-    <p>
-      <a href={withBase("/about/")}>About {site.author}</a>
-    </p>
-  </section>
+    <section class="home-section intro" aria-labelledby="publication-heading">
+      <h2 id="publication-heading" class="section-label">The publication</h2>
+      <p>
+        The Sideline is a cricket notebook. Stats, players, and the incidents that stay after the week has moved on. Sri Lanka is home. The tone stays the same whoever the essay is about. A figure goes on the page with its source, or it does not go on the page.
+      </p>
+      <p>
+        <a href={withBase("/about/")}>About {site.author}</a>
+      </p>
+    </section>
+  </div>
 </Base>

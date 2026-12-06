@@ -1,14 +1,19 @@
 ---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../config";
 import { withBase } from "../lib/paths";
+
+const crumbs = [{ name: "Home", href: withBase("/") }, { name: "About" }];
 ---
 
 <Base
   title="About"
   description="The Sideline is a cricket blog by Vihanga Sathsara, who studies AI and Data Science in Sri Lanka and grew up on Sri Lankan cricket. Forgotten greatness, and every figure sourced."
+  crumbs={crumbs}
 >
   <article class="article">
+    <Breadcrumbs crumbs={crumbs} />
     <h1>About</h1>
     <div class="prose">
       <p>

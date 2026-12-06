@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
-  src: string | { src: string };
+  src: string | ImageMetadata;
   alt: string;
   caption?: string;
   source?: string;
@@ -10,6 +13,7 @@ interface Props {
 }
 
 const { src, alt, caption, source, sourceHref, width, height } = Astro.props;
+const metadata = typeof src === "string" ? undefined : src;
 const url = typeof src === "string" ? src : src.src;
 
 if (!alt || alt.trim() === "") {
@@ -21,15 +25,29 @@ if (!url) {
 ---
 
 <figure class="figure">
-  <img src={url} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  {
+    metadata ? (
+      <Image
+        src={metadata}
+        alt={alt}
+        widths={[480, 768, 1200, 1600]}
+        sizes="(min-width: 760px) 66ch, calc(100vw - 2rem)"
+        layout="constrained"
+        fit="contain"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <img src={url} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    )
+  }
   {
     (caption || source) && (
       <figcaption>
         {caption && <span class="figure-caption">{caption}</span>}
         {source && (
           <span class="figure-source">
-            Source:{" "}
-            {sourceHref ? <a href={sourceHref}>{source}</a> : source}
+            Source: {sourceHref ? <a href={sourceHref}>{source}</a> : source}
           </span>
         )}
       </figcaption>

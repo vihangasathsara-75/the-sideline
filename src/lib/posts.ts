@@ -1,5 +1,8 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { compareByDateDesc } from "./format";
+import { visiblePosts } from "./select.ts";
+
+export { featuredPost, groupPosts, relatedPosts, visiblePosts } from "./select.ts";
 
 export type Post = CollectionEntry<"posts">;
 
@@ -33,17 +36,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
 export async function getPublishedPosts(): Promise<Post[]> {
   const posts = await getAllPosts();
-  const showDrafts = includeDrafts();
-  return posts
-    .filter((post) => showDrafts || post.data.draft !== true)
-    .sort((a, b) => compareByDateDesc(a.data, b.data));
-}
-
-export function featuredPost(posts: Post[]): Post | undefined {
-  if (posts.length === 0) return undefined;
-  const flagged = posts.filter((post) => post.data.featured);
-  const pool = flagged.length > 0 ? flagged : posts;
-  return [...pool].sort((a, b) => compareByDateDesc(a.data, b.data))[0];
+  return visiblePosts(posts, includeDrafts()).sort((a, b) => compareByDateDesc(a.data, b.data));
 }
 
 export function postsByTag(posts: Post[]): Map<string, Post[]> {

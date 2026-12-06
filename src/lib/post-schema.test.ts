@@ -56,6 +56,36 @@ describe("post schema", () => {
     );
   });
 
+  it("accepts a category and the series slug", () => {
+    const parsed = postSchema.parse({
+      ...published,
+      category: "moments",
+      series: "beyond-the-scorecard",
+    });
+    assert.equal(parsed.category, "moments");
+    assert.equal(parsed.series, "beyond-the-scorecard");
+  });
+
+  it("rejects an unknown category or series", () => {
+    assert.equal(postSchema.safeParse({ ...published, category: "opinion" }).success, false);
+    assert.equal(postSchema.safeParse({ ...published, series: "notes" }).success, false);
+  });
+
+  it("requires alt text when an image is set, and a picture when a caption is set", () => {
+    assert.equal(postSchema.safeParse({ ...published, image: "./photo.jpg" }).success, false);
+    const parsed = postSchema.parse({
+      ...published,
+      image: "./photo.jpg",
+      imageAlt: "A scoreboard.",
+      imageCaption: "The board after stumps.",
+    });
+    assert.equal(parsed.imageAlt, "A scoreboard.");
+    assert.equal(
+      postSchema.safeParse({ ...published, imageCaption: "A caption." }).success,
+      false,
+    );
+  });
+
   it("accepts a YAML date object as YYYY-MM-DD", () => {
     const parsed = postSchema.parse({
       ...published,

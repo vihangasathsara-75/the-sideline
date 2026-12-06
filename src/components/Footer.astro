@@ -1,8 +1,9 @@
 ---
 import { site } from "../config";
 import { withBase } from "../lib/paths";
+import { socialLinks } from "../social";
 
-const year = 2026;
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -14,7 +15,13 @@ const year = 2026;
     <p class="tagline">{site.tagline}</p>
     <p class="footer-meta">
       <span>© {year} {site.author}</span>
+      {
+        socialLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))
+      }
       <a href={withBase("/rss.xml")}>RSS</a>
+      <a href={withBase("/tags/")}>Tags</a>
       <a href={site.repoUrl}>Source</a>
     </p>
   </div>
