@@ -36,11 +36,20 @@ function current(href: string): boolean {
         <span class="sr-only">, home</span>
       </a>
     </div>
+    <nav class="nav nav-bar" aria-label="Primary">
+      {
+        items.map((item) => (
+          <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
     <details class="nav-panel">
       <summary class="nav-toggle">
         <span class="nav-toggle-label">Menu</span>
       </summary>
-      <nav class="nav" id="site-nav" aria-label="Primary">
+      <nav class="nav nav-menu" id="site-nav" aria-label="Primary">
         {
           items.map((item) => (
             <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>

@@ -1060,7 +1060,7 @@ h1 {
   margin-top: 0.35rem;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 720px) {
   .story.has-image {
     grid-template-columns: 14rem minmax(0, 1fr);
     grid-template-areas: "media copy";
@@ -1089,10 +1089,18 @@ h1 {
   }
 }
 
+.nav-bar {
+  display: none;
+}
+
 @media (max-width: 879px) {
   .nav-panel {
     position: relative;
     justify-self: end;
+  }
+
+  .nav-panel:not([open]) > .nav {
+    display: none;
   }
 
   .nav-panel[open] .nav {
@@ -1118,17 +1126,12 @@ h1 {
 }
 
 @media (min-width: 880px) {
-  .nav-toggle {
-    display: none;
+  .nav-bar {
+    display: flex;
   }
 
-  .nav-panel > .nav {
-    display: flex !important;
-    position: static;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    min-width: 0;
+  .nav-panel {
+    display: none;
   }
 }
 
