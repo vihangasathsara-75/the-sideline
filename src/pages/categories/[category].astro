@@ -28,7 +28,7 @@ if (!categoryBySlug(category.slug)) {
 const crumbs = [{ name: "Home", href: withBase("/") }, { name: category.label }];
 ---
 
-<Base title={category.label} description={`${category.description} Essays from The Sideline.`}>
+<Base title={category.label} description={`${category.description} Essays from The Sideline.`} crumbs={crumbs}>
   <header class="page-intro">
     <Breadcrumbs crumbs={crumbs} />
     <p class="kicker">Category</p>

@@ -9,7 +9,7 @@ const grouped = postsByTag(await getPublishedPosts());
 const crumbs = [{ name: "Home", href: withBase("/") }, { name: "Tags" }];
 ---
 
-<Base title="Tags" description="Tags on The Sideline: stats, players, incidents, and Sri Lanka.">
+<Base title="Tags" description="Tags on The Sideline: stats, players, incidents, and Sri Lanka." crumbs={crumbs}>
   <header class="page-intro">
     <Breadcrumbs crumbs={crumbs} />
     <h1>Tags</h1>

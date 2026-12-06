@@ -28,6 +28,10 @@ const crumbs = [
   { name: "Posts", href: withBase("/posts/") },
   { name: post.data.title },
 ];
+const image = post.data.image;
+const format = image?.format;
+const imageType =
+  format === "jpg" || format === "jpeg" ? "image/jpeg" : format === "svg" ? "image/svg+xml" : format ? `image/${format}` : undefined;
 ---
 
 <Base
@@ -35,7 +39,22 @@ const crumbs = [
   description={post.data.summary}
   type="article"
   published={post.data.date}
+  author={post.data.author}
   tags={post.data.tags}
+  section={category?.label}
+  crumbs={crumbs}
+  noindex={post.data.draft}
+  image={
+    image && post.data.imageAlt
+      ? {
+          src: image.src,
+          width: image.width,
+          height: image.height,
+          alt: post.data.imageAlt,
+          type: imageType,
+        }
+      : undefined
+  }
 >
   <article class="article">
     <Breadcrumbs crumbs={crumbs} />

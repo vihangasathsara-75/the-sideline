@@ -52,15 +52,25 @@ mustInclude("index.html", [
   "The Sideline",
   "the game. the numbers. the stories.",
   "Welcome to The Sideline",
+  "Eight wickets at Galle",
   "Vihanga Sathsara",
+  "Moments",
+  "The publication",
+  "Menu",
   'rel="canonical"',
   'property="og:title"',
   'property="og:image"',
   "Skip to content",
   "lang=\"en\"",
+  '"@type":"WebSite"',
+  '"@type":"Organization"',
 ]);
 
 mustExclude("index.html", draftTitles);
+mustExclude("index.html", ["/categories/history/", "/categories/players/", "/categories/numbers/"]);
+if (process.env.SITE || process.env.CF_PAGES === "1") {
+  mustExclude("index.html", ["thesideline.example"]);
+}
 
 mustInclude("posts/welcome-to-the-sideline/index.html", [
   "Welcome to The Sideline",
@@ -68,19 +78,78 @@ mustInclude("posts/welcome-to-the-sideline/index.html", [
   "Editorial note",
   "min read",
   "no cricket statistic",
+  "og.png",
 ]);
+
+const galle = mustInclude("posts/eight-wickets-at-galle/index.html", [
+  "Eight wickets at Galle",
+  "Beyond the Scorecard",
+  "Moments",
+  "Sources",
+  "Galle International Stadium from the fort wall",
+  '"@type":"Article"',
+  '"@type":"BreadcrumbList"',
+  "min read",
+]);
+mustExclude("posts/eight-wickets-at-galle/index.html", draftTitles);
+const galleImage = metaContent(galle, "property", "og:image");
+if (!galleImage.includes("galle-stadium") || !galleImage.endsWith(".jpg")) {
+  failures.push(`Galle og:image should be the stadium JPEG, got ${galleImage}`);
+}
+if (galleImage.includes("gettyimages")) failures.push("Galle og:image points at Getty");
+if (!galle.includes('property="og:image:alt" content="Galle International Stadium')) {
+  failures.push("Galle og:image alt is not the stadium description");
+}
 
 mustInclude("about/index.html", ["Vihanga Sathsara", "AI and Data Science", "Sri Lanka"]);
 mustInclude("posts/index.html", ["Published essays"]);
+mustInclude("categories/moments/index.html", ["Eight wickets at Galle", "Moments"]);
+mustExclude("categories/moments/index.html", draftTitles);
+mustInclude("series/beyond-the-scorecard/index.html", ["Beyond the Scorecard", "Eight wickets at Galle"]);
+mustExclude("series/beyond-the-scorecard/index.html", draftTitles);
 mustInclude("tags/index.html", ["Notebook"]);
 mustInclude("tags/notebook/index.html", ["Welcome to The Sideline"]);
-mustInclude("rss.xml", ["Welcome to The Sideline", "Vihanga Sathsara"]);
+mustInclude("rss.xml", ["Welcome to The Sideline", "Vihanga Sathsara", "Moments"]);
 mustExclude("rss.xml", draftTitles);
+
+for (const empty of ["history", "players", "numbers", "sri-lanka"]) {
+  const page = join(root, "categories", empty, "index.html");
+  if (existsSync(page)) failures.push(`empty category was built: categories/${empty}/`);
+}
+
+const home = read("index.html");
+const preview =
+  process.env.CF_PAGES === "1" && Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== "main";
+if (!preview && home.includes('name="robots" content="noindex"')) {
+  failures.push("home is marked noindex");
+}
+const analytics = process.env.CF_WEB_ANALYTICS_TOKEN?.trim() ?? "";
+const google = process.env.GOOGLE_SITE_VERIFICATION?.trim() ?? "";
+const token = /^[A-Za-z0-9_.:-]{8,200}$/;
+if (token.test(analytics)) {
+  if (!home.includes(analytics)) failures.push("home is missing the analytics token");
+} else if (home.includes("cloudflareinsights.com")) {
+  failures.push("home includes an analytics beacon without a valid token");
+}
+if (token.test(google)) {
+  if (!home.includes(google)) failures.push("home is missing the Search Console token");
+} else if (home.includes("google-site-verification")) {
+  failures.push("home includes a Search Console tag without a valid token");
+}
+if (read("404.html").includes('name="robots" content="noindex"') === false) {
+  failures.push("404 is missing noindex");
+}
 
 const sitemap = read("sitemap-index.xml") + read("sitemap-0.xml");
 if (!sitemap.includes("/posts/welcome-to-the-sideline/")) {
   failures.push("sitemap is missing the welcome post");
 }
+if (!sitemap.includes("/posts/eight-wickets-at-galle/")) {
+  failures.push("sitemap is missing the Galle essay");
+}
+if (!sitemap.includes("/categories/moments/")) failures.push("sitemap is missing Moments");
+if (!sitemap.includes("/series/beyond-the-scorecard/")) failures.push("sitemap is missing the series");
+if (sitemap.includes("/404")) failures.push("sitemap includes the 404 page");
 if (!sitemap.includes("/about/")) failures.push("sitemap is missing the about page");
 for (const slug of draftSlugs) {
   if (sitemap.includes(slug)) failures.push(`sitemap includes draft ${slug}`);
@@ -123,6 +192,11 @@ if (failures.length > 0) {
 }
 
 console.log("dist checks passed");
+
+function metaContent(html, attribute, key) {
+  const pattern = new RegExp(`<meta ${attribute}="${key}" content="([^"]*)"`);
+  return html.match(pattern)?.[1] ?? "";
+}
 
 function walk(directory) {
   const files = [];

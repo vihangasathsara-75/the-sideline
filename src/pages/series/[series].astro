@@ -28,7 +28,7 @@ if (!seriesBySlug(series.slug)) {
 const crumbs = [{ name: "Home", href: withBase("/") }, { name: series.label }];
 ---
 
-<Base title={series.label} description={`${series.description} A series from The Sideline.`}>
+<Base title={series.label} description={`${series.description} A series from The Sideline.`} crumbs={crumbs}>
   <header class="page-intro">
     <Breadcrumbs crumbs={crumbs} />
     <p class="kicker">Series</p>
