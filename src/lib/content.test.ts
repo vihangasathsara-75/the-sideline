@@ -232,6 +232,7 @@ describe("starter posts", () => {
       "eight-hundred-and-the-other-record",
       "eight-wickets-at-galle",
       "six-hundred-and-twenty-four",
+      "the-captain-who-made-them-stand-up",
       "the-left-armer-people-walked-past",
       "the-mountain-only-kallis-climbed",
       "the-year-sangakkara-outscored-everyone",
@@ -256,6 +257,7 @@ describe("starter posts", () => {
     }
     assert.deepEqual(published, [
       "eight-wickets-at-galle",
+      "the-captain-who-made-them-stand-up",
       "welcome-to-the-sideline",
     ]);
   });
