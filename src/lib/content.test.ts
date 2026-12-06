@@ -226,6 +226,30 @@ const required: Record<string, string[]> = {
   ],
 };
 
+const categoryByFolder: Record<string, string | undefined> = {
+  "eight-hundred-and-the-other-record": "numbers",
+  "eight-wickets-at-galle": "moments",
+  "six-hundred-and-twenty-four": "moments",
+  "the-left-armer-people-walked-past": "players",
+  "the-mountain-only-kallis-climbed": "players",
+  "the-year-sangakkara-outscored-everyone": "numbers",
+  "two-world-cup-hat-tricks": "moments",
+  "welcome-to-the-sideline": undefined,
+};
+
+const seriesFolders = new Set([
+  "eight-hundred-and-the-other-record",
+  "eight-wickets-at-galle",
+  "six-hundred-and-twenty-four",
+  "the-left-armer-people-walked-past",
+  "the-mountain-only-kallis-climbed",
+  "the-year-sangakkara-outscored-everyone",
+  "two-world-cup-hat-tricks",
+]);
+
+const galleAlt =
+  "Galle International Stadium from the fort wall: a green oval, a low pavilion, the town behind it, and the sea off to the right.";
+
 describe("starter posts", () => {
   it("has the welcome essay, the Galle essay, and the six drafts", () => {
     assert.deepEqual(folders(), [
@@ -247,6 +271,12 @@ describe("starter posts", () => {
       const parsed = postSchema.parse(data);
       assert.equal(parsed.slug, folder, `${folder} slug must match its folder`);
       assert.equal(basename(dirname(join(postsDir, folder, "index.mdx"))), folder);
+      assert.equal(parsed.category, categoryByFolder[folder], `${folder} category`);
+      assert.equal(
+        parsed.series,
+        seriesFolders.has(folder) ? "beyond-the-scorecard" : undefined,
+        `${folder} series`,
+      );
       if (parsed.draft) {
         assert.notEqual(folder, "welcome-to-the-sideline");
         assert.notEqual(folder, "eight-wickets-at-galle");
@@ -265,7 +295,13 @@ describe("starter posts", () => {
     const parsed = postSchema.parse(data);
     assert.equal(parsed.draft, false);
     assert.equal(parsed.date, "2023-04-17");
+    assert.equal(parsed.category, "moments");
+    assert.equal(parsed.series, "beyond-the-scorecard");
+    assert.equal(parsed.image, "./galle-stadium.jpg");
+    assert.equal(parsed.imageAlt, galleAlt);
+    assert.equal(parsed.imageCaption, undefined);
     assert.ok(parsed.sources.length >= 1);
+    assert.ok(body.includes(galleAlt));
     for (const phrase of ["792", "800", "77", "708", "67", "22", "Pragyan Ojha"]) {
       assert.ok(body.includes(phrase), `Galle essay is missing ${JSON.stringify(phrase)}`);
     }
@@ -273,8 +309,12 @@ describe("starter posts", () => {
     assert.equal(body.includes("Vijay Sethupathi"), false);
   });
 
-  it("keeps the welcome essay free of cricket figures", () => {
-    const { body } = readPost("welcome-to-the-sideline");
+  it("keeps the welcome essay free of cricket figures and out of the series", () => {
+    const { data, body } = readPost("welcome-to-the-sideline");
+    const parsed = postSchema.parse(data);
+    assert.equal(parsed.category, undefined);
+    assert.equal(parsed.series, undefined);
+    assert.equal(parsed.image, undefined);
     assert.doesNotMatch(body, /\d/);
     assert.match(body, /no cricket statistic/);
   });

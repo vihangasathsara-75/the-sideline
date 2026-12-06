@@ -8,6 +8,11 @@ slug: your-slug
 author: Vihanga Sathsara
 draft: true
 featured: false
+# category: moments
+# series: beyond-the-scorecard
+# image: ./photo.jpg
+# imageAlt: "What the picture shows, including any numbers."
+# imageCaption: "Only when the essay does not already include this picture."
 sources:
   - title: "Replace this with the source title"
     url: "https://www.espncricinfo.com/"
@@ -36,6 +41,11 @@ Do not set `INCLUDE_DRAFTS` on Netlify, Cloudflare Pages, or GitHub Pages.
 | `author` | no | Defaults to Vihanga Sathsara. |
 | `draft` | no | Defaults to `false`. A published post with an empty `sources` list fails the build. |
 | `featured` | no | If several posts are featured, the latest date is the lead on the home page. |
+| `category` | no | One of `players`, `moments`, `history`, `numbers`, `sri-lanka`. The home page and `/categories/` only list a category that has a published post. |
+| `series` | no | `beyond-the-scorecard` for a story behind a figure, a record, or a performance. Leave it off for a note that states no cricket statistic. |
+| `image` | no | A picture in the post folder, for the card and the social preview. Not a Getty embed. |
+| `imageAlt` | with `image` | What the picture shows, including any numbers. Required when `image` is set. |
+| `imageCaption` | no | Set this only when the layout should print the picture above the essay. Leave it off when the essay already includes the picture. |
 | `sources` | published | At least one entry. `title` is required. `url` and `note` are optional. The layout prints this list. Do not maintain a second list in the body. |
 
 A source that disagrees with the figure you are using still belongs here, marked as not used, so a later edit does not quietly revive it.
