@@ -1,5 +1,6 @@
 ---
-import PostCard from "../../components/PostCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import StoryLink from "../../components/StoryLink.astro";
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../lib/paths";
 import { getPublishedPosts, postsByTag } from "../../lib/posts";
@@ -15,17 +16,26 @@ export async function getStaticPaths() {
 
 const { tag, posts } = Astro.props;
 const label = tagLabel(tag);
+const crumbs = [
+  { name: "Home", href: withBase("/") },
+  { name: "Tags", href: withBase("/tags/") },
+  { name: label },
+];
 ---
 
 <Base title={label} description={`Essays on The Sideline tagged ${label}.`}>
   <header class="page-intro">
-    <p class="back"><a href={withBase("/tags/")}>All tags</a></p>
+    <Breadcrumbs crumbs={crumbs} />
     <h1>{label}</h1>
     <p class="tag-count">
       {posts.length} {posts.length === 1 ? "published essay" : "published essays"}
     </p>
   </header>
   <section class="list" aria-label={`Posts tagged ${label}`}>
-    {posts.map((post) => <PostCard post={post} />)}
+    <div class="story-list">
+      {posts.map((post) => (
+        <StoryLink post={post} />
+      ))}
+    </div>
   </section>
 </Base>

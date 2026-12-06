@@ -1,11 +1,22 @@
 ---
 import { site } from "../config";
 import { withBase } from "../lib/paths";
+import { getPublishedPosts } from "../lib/posts";
+import { seriesList } from "../lib/series";
 
 const pathname = Astro.url.pathname;
 const home = withBase("/");
-const posts = withBase("/posts/");
-const about = withBase("/about/");
+const posts = await getPublishedPosts();
+const seriesNav = seriesList.filter((series) => posts.some((post) => post.data.series === series.slug));
+
+const items = [
+  { href: withBase("/posts/"), label: "Posts" },
+  ...seriesNav.map((series) => ({
+    href: withBase(`/series/${series.slug}/`),
+    label: series.label,
+  })),
+  { href: withBase("/about/"), label: "About" },
+];
 
 function current(href: string): boolean {
   if (href === home) return pathname === href;
@@ -15,14 +26,45 @@ function current(href: string): boolean {
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={home}>
-      <span class="mark" aria-hidden="true"></span>
-      <span class="wordmark">{site.name}</span>
-      <span class="sr-only">, home</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href={posts} aria-current={current(posts) ? "page" : undefined}>Posts</a>
-      <a href={about} aria-current={current(about) ? "page" : undefined}>About</a>
-    </nav>
+    <div class="brand-lockup">
+      <a class="brand" href={home}>
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="wordmark">{site.name}</span>
+          <span class="header-tagline">{site.tagline}</span>
+        </span>
+        <span class="sr-only">, home</span>
+      </a>
+    </div>
+    <details class="nav-panel">
+      <summary class="nav-toggle">
+        <span class="nav-toggle-label">Menu</span>
+      </summary>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        {
+          items.map((item) => (
+            <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
   </div>
 </header>
+<script is:inline>
+  const panel = document.querySelector(".nav-panel");
+  const summary = panel?.querySelector(".nav-toggle");
+  const label = panel?.querySelector(".nav-toggle-label");
+  if (panel instanceof HTMLDetailsElement && summary instanceof HTMLElement && label) {
+    panel.addEventListener("toggle", () => {
+      label.textContent = panel.open ? "Close" : "Menu";
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && panel.open) {
+        panel.open = false;
+        summary.focus();
+      }
+    });
+  }
+</script>

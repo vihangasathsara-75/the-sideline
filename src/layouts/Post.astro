@@ -1,12 +1,16 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Figure from "../components/Figure.astro";
 import Sources from "../components/Sources.astro";
 import TagList from "../components/TagList.astro";
+import { categoryBySlug } from "../lib/categories";
 import { formatDate } from "../lib/format";
 import { withBase } from "../lib/paths";
-import { postBody } from "../lib/posts";
+import { getPublishedPosts, postBody, relatedPosts } from "../lib/posts";
 import { readingTimeLabel, readingTimeMinutes } from "../lib/reading-time";
+import { seriesBySlug } from "../lib/series";
 import Base from "./Base.astro";
 
 interface Props {
@@ -16,6 +20,14 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingTimeLabel(readingTimeMinutes(postBody(post)));
+const category = post.data.category ? categoryBySlug(post.data.category) : undefined;
+const series = post.data.series ? seriesBySlug(post.data.series) : undefined;
+const related = relatedPosts(post, await getPublishedPosts());
+const crumbs = [
+  { name: "Home", href: withBase("/") },
+  { name: "Posts", href: withBase("/posts/") },
+  { name: post.data.title },
+];
 ---
 
 <Base
@@ -26,8 +38,16 @@ const minutes = readingTimeLabel(readingTimeMinutes(postBody(post)));
   tags={post.data.tags}
 >
   <article class="article">
-    <p class="back"><a href={withBase("/posts/")}>All posts</a></p>
-    <TagList tags={post.data.tags} />
+    <Breadcrumbs crumbs={crumbs} />
+    {
+      (series || category) && (
+        <p class="kicker">
+          {series && <a href={withBase(`/series/${series.slug}/`)}>{series.label}</a>}
+          {series && category && <span aria-hidden="true"> · </span>}
+          {category && <a href={withBase(`/categories/${category.slug}/`)}>{category.label}</a>}
+        </p>
+      )
+    }
     <h1>{post.data.title}</h1>
     <p class="deck">{post.data.summary}</p>
     <p class="byline">
@@ -38,9 +58,34 @@ const minutes = readingTimeLabel(readingTimeMinutes(postBody(post)));
       <span>{minutes}</span>
       {post.data.draft && <span class="draft-flag">Draft preview</span>}
     </p>
+    <TagList tags={post.data.tags} />
+    {
+      post.data.image && post.data.imageCaption && post.data.imageAlt && (
+        <Figure src={post.data.image} alt={post.data.imageAlt} caption={post.data.imageCaption} />
+      )
+    }
     <div class="prose">
       <Content />
     </div>
     <Sources sources={post.data.sources} />
+    {
+      related.length > 0 && (
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="section-label">
+            Related
+          </h2>
+          <ul class="related-list">
+            {related.map((item) => (
+              <li>
+                <a href={withBase(`/posts/${item.id}/`)}>
+                  <span class="related-title">{item.data.title}</span>
+                  <span class="related-summary">{item.data.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </article>
 </Base>

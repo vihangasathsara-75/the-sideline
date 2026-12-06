@@ -1,14 +1,17 @@
 ---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { withBase } from "../../lib/paths";
 import { getPublishedPosts, postsByTag } from "../../lib/posts";
 import { tagLabel } from "../../lib/tags";
 
 const grouped = postsByTag(await getPublishedPosts());
+const crumbs = [{ name: "Home", href: withBase("/") }, { name: "Tags" }];
 ---
 
 <Base title="Tags" description="Tags on The Sideline: stats, players, incidents, and Sri Lanka.">
   <header class="page-intro">
+    <Breadcrumbs crumbs={crumbs} />
     <h1>Tags</h1>
     <p class="lede">Sections of the notebook that have a published essay.</p>
   </header>
