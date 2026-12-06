@@ -72,8 +72,25 @@ sources:
 ---
 
 import KeyNumbers from "@components/KeyNumbers.astro";
+import GettyEmbed from "@components/GettyEmbed.astro";
+
+export const trophyEmbed = `<div class="getty embed image" style="background-color:#fff;display:inline-block;font-family:Roboto,sans-serif;color:#a7a7a7;font-size:11px;width:100%;max-width:594px;"><div style="padding:0;margin:0;text-align:left;"><a href="https://www.gettyimages.com/detail/142399014" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a></div><div style="overflow:hidden;position:relative;height:0;padding:65.82491% 0 0 0;width:100%;"><iframe src="//embed.gettyimages.com/embed/142399014?et=9X994D5zTzxVRFB1bHHIig&tld=com&sig=Wynwm0Pdbaou8OUKq7EOXR-8sSJY2soLXYaooTLp5hU=&caption=false&ver=1" scrolling="no" frameborder="0" width="594" height="391" style="display:inline-block;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;"></iframe></div></div>`;
+
+export const noBallEmbed = `<div class="getty embed image" style="background-color:#fff;display:inline-block;font-family:Roboto,sans-serif;color:#a7a7a7;font-size:11px;width:100%;max-width:594px;"><div style="padding:0;margin:0;text-align:left;"><a href="https://www.gettyimages.com/detail/2813504" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a></div><div style="overflow:hidden;position:relative;height:0;padding:70.37037% 0 0 0;width:100%;"><iframe src="//embed.gettyimages.com/embed/2813504?et=bOPiCuuiS8Z7gewbvLy-jA&tld=com&sig=DufMTmaie2te7OutPsfwxlqloctj2IsVwbwvhJX5GX8=&caption=false&ver=1" scrolling="no" frameborder="0" width="594" height="418" style="display:inline-block;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;"></iframe></div></div>`;
+
+export const deSilvaEmbed = `<div class="getty embed image" style="background-color:#fff;display:inline-block;font-family:Roboto,sans-serif;color:#a7a7a7;font-size:11px;width:100%;max-width:594px;"><div style="padding:0;margin:0;text-align:left;"><a href="https://www.gettyimages.com/detail/142396355" target="_blank" style="color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;">Embed from Getty Images</a></div><div style="overflow:hidden;position:relative;height:0;padding:68.181816% 0 0 0;width:100%;"><iframe src="//embed.gettyimages.com/embed/142396355?et=Ic-eBAG5QnNVBqKOTZaoFA&tld=com&sig=Mz5Xo9-ZqWeYZOewrtpbs3Hqlxs1s_aFesmXGfTUwmo=&caption=false&ver=1" scrolling="no" frameborder="0" width="594" height="405" style="display:inline-block;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;"></iframe></div></div>`;
+
+<GettyEmbed
+  embed={trophyEmbed}
+  caption="Arjuna Ranatunga with the World Cup, interviewed by Ian Chappell, Benazir Bhutto also in the photograph. Lahore, 17 March 1996. Photograph by Patrick Eagar."
+/>
 
 On Boxing Day 1995, at the Melbourne Cricket Ground, Darrell Hair no-balled Muttiah Muralitharan for throwing seven times in three overs. After the second call, Arjuna Ranatunga spoke to the umpire, then left the field himself for two overs to consult his team management. He did not take the side with him.
+
+<GettyEmbed
+  embed={noBallEmbed}
+  caption="Umpire Darrell Hair signals a no-ball to Muttiah Muralitharan during the second Test at the Melbourne Cricket Ground. 28 December 1995. Photograph by Getty Images."
+/>
 
 That is easy to forget, because the picture that stuck is the other walk-off, four years later, when he did. Both times he was standing up for a teammate. The captaincy was larger than either of those afternoons.
 
@@ -154,6 +171,11 @@ He won the toss and chose to field. Christopher Martin-Jenkins, writing the next
 Australia made 241 for 7. The start was far from ideal. Both openers were dismissed with only 23 runs on the board. The pressure was on, and the Australian attack had an opportunity to take control.
 
 Aravinda de Silva responded with a magnificent unbeaten 107. Ranatunga joined him and made the chase look increasingly manageable. His unbeaten 47 came from just 37 deliveries.
+
+<GettyEmbed
+  embed={deSilvaEmbed}
+  caption="Aravinda de Silva in action during his hundred in the World Cup final. Lahore, 17 March 1996. Photograph by Patrick Eagar."
+/>
 
 When Ranatunga guided the ball towards third man for four, off Glenn McGrath, Sri Lanka had won their first Cricket World Cup, with 22 balls to spare.
 
