@@ -108,6 +108,7 @@ mustExclude("categories/moments/index.html", draftTitles);
 mustInclude("categories/players/index.html", [
   "The captain who made them stand up",
   "The stroke he would not play",
+  "Eight for nineteen",
   "Players",
 ]);
 mustExclude("categories/players/index.html", draftTitles);

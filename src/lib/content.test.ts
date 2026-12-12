@@ -228,6 +228,7 @@ const required: Record<string, string[]> = {
 
 const categoryByFolder: Record<string, string | undefined> = {
   "eight-hundred-and-the-other-record": "numbers",
+  "eight-for-nineteen": "players",
   "eight-wickets-at-galle": "moments",
   "six-hundred-and-twenty-four": "moments",
   "the-captain-who-made-them-stand-up": "players",
@@ -255,6 +256,7 @@ const galleAlt =
 describe("starter posts", () => {
   it("has the welcome essay, the Galle essay, and the six drafts", () => {
     assert.deepEqual(folders(), [
+      "eight-for-nineteen",
       "eight-hundred-and-the-other-record",
       "eight-wickets-at-galle",
       "six-hundred-and-twenty-four",
@@ -289,6 +291,7 @@ describe("starter posts", () => {
       }
     }
     assert.deepEqual(published, [
+      "eight-for-nineteen",
       "eight-wickets-at-galle",
       "the-captain-who-made-them-stand-up",
       "the-stroke-he-would-not-play",
