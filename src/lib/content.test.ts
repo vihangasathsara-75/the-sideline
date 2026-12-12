@@ -235,6 +235,7 @@ describe("starter posts", () => {
       "the-captain-who-made-them-stand-up",
       "the-left-armer-people-walked-past",
       "the-mountain-only-kallis-climbed",
+      "the-stroke-he-would-not-play",
       "the-year-sangakkara-outscored-everyone",
       "two-world-cup-hat-tricks",
       "welcome-to-the-sideline",
@@ -258,6 +259,7 @@ describe("starter posts", () => {
     assert.deepEqual(published, [
       "eight-wickets-at-galle",
       "the-captain-who-made-them-stand-up",
+      "the-stroke-he-would-not-play",
       "welcome-to-the-sideline",
     ]);
   });
