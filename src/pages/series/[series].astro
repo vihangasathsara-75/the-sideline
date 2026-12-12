@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import StoryLink from "../../components/StoryLink.astro";
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import { getPublishedPosts, groupPosts } from "../../lib/posts";
+import { seriesBySlug, seriesList } from "../../lib/series";
+
+export async function getStaticPaths() {
+  const grouped = groupPosts(await getPublishedPosts(), (post) => post.data.series);
+  return seriesList.flatMap((series) => {
+    const posts = grouped.get(series.slug);
+    if (!posts || posts.length === 0) return [];
+    return [{ params: { series: series.slug }, props: { series, posts } }];
+  });
+}
+
+interface Props {
+  series: (typeof seriesList)[number];
+  posts: CollectionEntry<"posts">[];
+}
+
+const { series, posts } = Astro.props;
+if (!seriesBySlug(series.slug)) {
+  throw new Error(`Unknown series ${series.slug}`);
+}
+const crumbs = [{ name: "Home", href: withBase("/") }, { name: series.label }];
+---
+
+<Base title={series.label} description={`${series.description} A series from The Sideline.`} crumbs={crumbs}>
+  <header class="page-intro">
+    <Breadcrumbs crumbs={crumbs} />
+    <p class="kicker">Series</p>
+    <h1>{series.label}</h1>
+    <p class="lede">{series.description}</p>
+    <p class="tag-count">
+      {posts.length} {posts.length === 1 ? "published essay" : "published essays"}
+    </p>
+  </header>
+  <section class="list" aria-label={`${series.label} essays`}>
+    <div class="story-list">
+      {posts.map((post) => (
+        <StoryLink post={post} />
+      ))}
+    </div>
+  </section>
+</Base>
