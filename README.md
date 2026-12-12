@@ -59,6 +59,11 @@ Figures in the drafts are copied from the source notes that came with the script
 | `author` | no | Defaults to Vihanga Sathsara. |
 | `draft` | no | Defaults to `false`. `true` keeps the essay out of the build, the RSS feed, and the sitemap. |
 | `featured` | no | The latest featured essay is the lead on the home page. |
+| `category` | no | One of `players`, `moments`, `history`, `numbers`, `sri-lanka`. A category page is built only when a published essay uses it. |
+| `series` | no | `beyond-the-scorecard` for a story behind a figure, a record, or a performance. |
+| `image` | no | A picture in the post folder, used on the card and as the social preview. Not a Getty embed. |
+| `imageAlt` | with `image` | What the picture shows. Required when `image` is set. |
+| `imageCaption` | no | Set only when the layout should print the picture above the essay. Leave it off when the essay already includes the picture. |
 | `sources` | when published | At least one `{ title, url?, note? }`. The layout prints the list. |
 
 ### The sources rule
@@ -90,9 +95,11 @@ Import these in the MDX file:
 
 | URL | Page |
 | --- | --- |
-| `/` | Name, tagline, latest essay, then any other published essays |
+| `/` | Wordmark, tagline, featured essay, then any other published essays, then categories that have one |
 | `/posts/` | The index |
 | `/posts/your-slug/` | One essay, with reading time and sources |
+| `/categories/moments/` | One category. Built only when a published essay uses it |
+| `/series/beyond-the-scorecard/` | The series. Built only when a published essay is in it |
 | `/tags/` | Tags that have a published essay |
 | `/tags/stats/` | One tag |
 | `/about/` | About |
@@ -104,7 +111,13 @@ Reading time is about 200 words a minute, counted from the Markdown after import
 
 ## Deploy
 
-Do not set `INCLUDE_DRAFTS` in the host's environment. The build command is `npm run build`. The publish directory is `dist`. Set `SITE` to the public origin, including `https://`, with no path and no trailing slash.
+Do not set `INCLUDE_DRAFTS` in the host's environment. The build command is `npm run build`. The publish directory is `dist`. Set `SITE` to the public origin, including `https://`, with no path and no trailing slash. The live site is `https://the-sideline.pages.dev`.
+
+`GOOGLE_SITE_VERIFICATION` is the content value of a Google Search Console meta tag. Leave it unset until you verify the property, then submit `https://the-sideline.pages.dev/sitemap-index.xml`.
+
+`CF_WEB_ANALYTICS_TOKEN` adds the Cloudflare Web Analytics beacon. Leave it unset and the build includes no snippet. The other way to turn analytics on is the Cloudflare dashboard toggle for the Pages project. Use one of those, not both. Preview branches are marked `noindex`.
+
+Footer social links are `src/social.ts`. The list is empty until real profile URLs are added, and an empty list is not rendered.
 
 This repository does not deploy itself. There is no workflow that pushes the site anywhere.
 

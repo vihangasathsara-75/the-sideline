@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import StoryLink from "../../components/StoryLink.astro";
+import Base from "../../layouts/Base.astro";
+import { categoryBySlug, categories } from "../../lib/categories";
+import { withBase } from "../../lib/paths";
+import { getPublishedPosts, groupPosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const grouped = groupPosts(await getPublishedPosts(), (post) => post.data.category);
+  return categories.flatMap((category) => {
+    const posts = grouped.get(category.slug);
+    if (!posts || posts.length === 0) return [];
+    return [{ params: { category: category.slug }, props: { category, posts } }];
+  });
+}
+
+interface Props {
+  category: (typeof categories)[number];
+  posts: CollectionEntry<"posts">[];
+}
+
+const { category, posts } = Astro.props;
+if (!categoryBySlug(category.slug)) {
+  throw new Error(`Unknown category ${category.slug}`);
+}
+const crumbs = [{ name: "Home", href: withBase("/") }, { name: category.label }];
+---
+
+<Base title={category.label} description={`${category.description} Essays from The Sideline.`} crumbs={crumbs}>
+  <header class="page-intro">
+    <Breadcrumbs crumbs={crumbs} />
+    <p class="kicker">Category</p>
+    <h1>{category.label}</h1>
+    <p class="lede">{category.description}</p>
+    <p class="tag-count">
+      {posts.length} {posts.length === 1 ? "published essay" : "published essays"}
+    </p>
+  </header>
+  <section class="list" aria-label={`${category.label} essays`}>
+    <div class="story-list">
+      {posts.map((post) => (
+        <StoryLink post={post} />
+      ))}
+    </div>
+  </section>
+</Base>
